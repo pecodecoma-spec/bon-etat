@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --stone-canvas: #ECEAE4;
+  --off-white: #F7F6F3;
+  --warm-surface: #F2F0EC;
+  --plaque-ivory: #F4F2ED;
+  --concrete-gray: #D8D8D6;
+  --obsidian: #111111;
+  --navy-ink: #0F1923;
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ECEAE4;
+  color: #0F1923;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Editorial Micro-Labels */
+.micro-label {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  font-weight: 500;
+}
+
+/* Arabic RTL Typography & Ligature Protection */
+html[dir='rtl'] body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html[dir='rtl'] .micro-label {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Hero 3-Slide Layered Motion Choreography */
+@keyframes heroSuitReveal {
+  0% {
+    opacity: 0.15;
+    transform: translateX(65px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px) scale(1);
+  }
+}
+
+@keyframes heroBadgeBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroCrestDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes heroSloganRise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes heroTaglineSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes heroAmbientZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes heroProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-suit-reveal {
+  animation: heroSuitReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-badge-bounce {
+  animation: heroBadgeBounce 620ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms both;
+}
+
+.animate-hero-crest-drop {
+  animation: heroCrestDrop 650ms ease-out both;
+}
+
+.animate-hero-slogan-rise {
+  animation: heroSloganRise 700ms ease-out 400ms both;
+}
+
+.animate-hero-tagline-slide {
+  animation: heroTaglineSlide 650ms ease-out 200ms both;
+}
+
+.animate-hero-ambient-zoom {
+  animation: heroAmbientZoom 5000ms linear forwards;
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: heroProgressFill 5000ms linear forwards;
+}
+
+/* Carousel Spring Transitions */
+.carousel-card-spring {
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, filter, opacity;
+}
+
+/* Vertical Rotated Carousel Title */
+.vertical-editorial-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Drawer & Modal Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUpScale {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: slideUpScale 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-down {
+  animation: slideDownFade 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECEAE4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0F1923;
+}
